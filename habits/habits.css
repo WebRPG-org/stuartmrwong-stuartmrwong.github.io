@@ -1,0 +1,40 @@
+@media (max-width: 640px) {
+  header h1 {
+    margin-left: 0;
+  }
+}
+
+.points-total {
+  font-size: 28px;
+  color: #b5e853;
+  margin: 0 0 8px;
+}
+
+.meta {
+  color: #999;
+}
+
+.hit {
+  color: #b5e853;
+}
+
+.miss {
+  color: #666;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+#days {
+  margin-bottom: 20px;
+}
+
+#days td.hit,
+#days td.miss {
+  font-variant-numeric: tabular-nums;
+}
+
+#warning {
+  color: #eaeaea;
+}
