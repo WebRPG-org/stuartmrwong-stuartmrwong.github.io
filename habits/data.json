@@ -2,6 +2,7 @@
   "log": {
     "2026-12-26": [
       "Brushed teeth (AM)",
+      "Did PT",
       "Ate a vegetable"
     ],
     "2026-12-25": [
@@ -11,10 +12,10 @@
   },
   "bought": [],
   "days": {
-    "2026-12-26": 10,
+    "2026-12-26": 15,
     "2026-12-25": 10
   },
-  "balance": 20,
+  "balance": 25,
   "streak": 2,
   "prizes": {
     "Coffee out": 100,
