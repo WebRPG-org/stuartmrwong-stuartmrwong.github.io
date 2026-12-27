@@ -4,38 +4,30 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="X-UA-Compatible" content="chrome=1">
-    <link rel="stylesheet" type="text/css" href="habits.css" media="screen">
+    <link rel="stylesheet" type="text/css" href="habits.css?v=3" media="screen">
 
     <title>Habit tracker — Stuart Wong</title>
   </head>
 
   <body>
     <canvas id="rain" aria-hidden="true"></canvas>
-    <header>
-      <div class="container">
-        <h1>HABIT//MATRIX</h1>
-        <h2><a href="../">Stuart Wong</a></h2>
+    <main>
+      <h1>HABIT//MATRIX</h1>
+      <p><a href="../">Stuart Wong</a></p>
+      <p id="summary">Loading the habit log…</p>
+      <div id="report" hidden>
+        <p><b id="points"></b> <span id="streak"></span></p>
+        <h3 id="latest"></h3>
+        <ul id="habits" class="tiles"></ul>
+        <h3>Last 7 days (habits done)</h3>
+        <ul id="days" class="week"></ul>
+        <h3>Prize shop</h3>
+        <ul id="shop" class="shop"></ul>
       </div>
-    </header>
-
-    <div class="container">
-      <section id="main_content">
-        <p id="summary">Loading the habit log…</p>
-        <p id="error" role="alert" hidden></p>
-
-        <div id="report" hidden>
-          <h3 id="points"></h3>
-          <p id="streak"></p>
-          <h3>Last 14 days</h3>
-          <ul id="days"></ul>
-          <h3>Prize shop</h3>
-          <ul id="shop"></ul>
-        </div>
-      </section>
-    </div>
+    </main>
 
     <noscript>This page needs JavaScript to total the habit log.</noscript>
-    <script type="module" src="app.js"></script>
+    <script type="module" src="app.js?v=3"></script>
     <script>
       const c = document.getElementById("rain"), x = c.getContext("2d");
       let drops = [];
