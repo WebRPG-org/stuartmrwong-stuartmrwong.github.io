@@ -3,14 +3,19 @@
     "2026-12-26": [
       "Brushed teeth (AM)",
       "Ate a vegetable"
+    ],
+    "2026-12-25": [
+      "Brushed teeth (PM)",
+      "Ate a vegetable"
     ]
   },
   "bought": [],
   "days": {
-    "2026-12-26": 10
+    "2026-12-26": 10,
+    "2026-12-25": 10
   },
-  "balance": 10,
-  "streak": 1,
+  "balance": 20,
+  "streak": 2,
   "prizes": {
     "Coffee out": 100,
     "Used paperback": 250,
