@@ -1,14 +1,20 @@
 """Habit check-in. Keep this file in your website's habits folder."""
-import json, subprocess, tkinter as tk
+import json, random, subprocess, tkinter as tk
 from datetime import date, timedelta
 from pathlib import Path
 from tkinter import messagebox
 
 FOLDER = Path(__file__).resolve().parent
 DATA = FOLDER / "data.json"
-HABITS = ["Brushed teeth (AM)", "Brushed teeth (PM)", "Did PT", "Exercised", "Ate a vegetable"]
+HABITS = ["Brushed teeth (AM)", "Brushed teeth (PM)", "Did PT", "Exercised", "Ate a vegetable",
+          "Ate a fruit", "Ate a whole grain", "Ate a nut", "Ate a bean"]
+GROUPS = {"Body": HABITS[:4], "Food": HABITS[4:]}
+CUES = dict(zip(HABITS, [
+    "after I get out of bed", "after dinner", "whenever I'm in the kitchen",
+    "after I change out of work clothes", "with lunch", "with breakfast",
+    "at breakfast", "as an afternoon snack", "with dinner"]))
 PRIZES = {"Coffee out": 100, "Used paperback": 250, "Dinner out": 600, "New workout shoes": 1500}
-POINTS, ALL_BONUS = 5, 10
+POINTS, ALL_BONUS = 1, 10
 
 def git(*args):
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -75,7 +81,27 @@ def buy(name, cost):
         publish("Bought a prize")
 
 root = tk.Tk()
-root.title("Habit check-in")
+root.title("HABIT//MATRIX")
+BG, GREEN, CYAN, PINK, DARK = "#05080a", "#39ff14", "#00f0ff", "#ff2bd6", "#10201a"
+root.configure(bg=BG)
+for key, value in {"*Background": BG, "*Foreground": GREEN, "*Font": "Consolas 10",
+        "*activeBackground": DARK, "*activeForeground": CYAN, "*selectColor": BG,
+        "*highlightThickness": 0, "*Button.background": DARK, "*Button.foreground": CYAN,
+        "*Button.relief": "flat", "*Button.cursor": "hand2",
+        "*Checkbutton.cursor": "hand2"}.items():
+    root.option_add(key, value)
+
+def rain():
+    canvas.move("drop", 0, 12)
+    for item in canvas.find_withtag("drop"):
+        if canvas.coords(item)[1] > 80:
+            canvas.delete(item)
+    for _ in range(6):
+        canvas.create_text(random.randrange(0, 460, 12), 0, tags="drop",
+                           text=random.choice("01アイウエオカキクケコ$#%&"),
+                           fill=random.choice(["#0b6b1e", "#17a32e", GREEN]))
+    canvas.tag_raise("title")
+    root.after(90, rain)
 try:
     git("pull", "--rebase", "--autostash")
 except Exception as e:
@@ -87,13 +113,26 @@ checks = {name: tk.BooleanVar() for name in HABITS}
 def add(widget):
     widget.pack(anchor="w", padx=20, pady=3)
 
-add(tk.Label(root, textvariable=status, font=("Segoe UI", 12, "bold")))
+canvas = tk.Canvas(root, width=460, height=80)
+canvas.pack(fill="x")
+canvas.create_rectangle(90, 22, 370, 58, fill=BG, outline=PINK, tags="title")
+canvas.create_text(230, 40, text="HABIT//MATRIX", fill=CYAN,
+                   font=("Consolas", 22, "bold"), tags="title")
+rain()
+add(tk.Label(root, textvariable=status, fg=PINK, font=("Consolas", 13, "bold")))
 for text, value in (("Today", 0), ("Yesterday", 1)):
     add(tk.Radiobutton(root, text=text, variable=which, value=value, command=refresh))
-for name, var in checks.items():
-    add(tk.Checkbutton(root, text=name, variable=var, font=("Segoe UI", 11)))
-add(tk.Button(root, text="Save and publish", command=save))
-add(tk.Label(root, text="Prize shop"))
+for group, names in GROUPS.items():
+    add(tk.Label(root, text=f"> {group.upper()}", fg=CYAN, font=("Consolas", 12, "bold")))
+    for name in names:
+        add(tk.Checkbutton(root, text=f"{name}  -  {CUES[name]}", variable=checks[name]))
+add(tk.Button(root, text="[ SAVE AND PUBLISH ]", command=save, bg=PINK, fg=BG, font=("Consolas", 12, "bold")))
+add(tk.Label(root, justify="left", fg="#6f9f7f", font=("Consolas", 9), text=(
+    f"Each habit is worth {POINTS} point.\n"
+    f"Bonus: tick all {len(HABITS)} in one day for {ALL_BONUS} extra points.\n"
+    "Streak: counts days with at least one habit. One missed day is OK,\n"
+    "but two in a row resets it. The streak gives no extra points.")))
+add(tk.Label(root, text="> PRIZE SHOP", fg=CYAN))
 for name, cost in PRIZES.items():
     add(tk.Button(root, text=f"{name} ({cost})", command=lambda n=name, c=cost: buy(n, c)))
 refresh()

@@ -1,40 +1,14 @@
-@media (max-width: 640px) {
-  header h1 {
-    margin-left: 0;
-  }
-}
-
-.points-total {
-  font-size: 28px;
-  color: #b5e853;
-  margin: 0 0 8px;
-}
-
-.meta {
-  color: #999;
-}
-
-.hit {
-  color: #b5e853;
-}
-
-.miss {
-  color: #666;
-}
-
-.table-wrap {
-  overflow-x: auto;
-}
-
-#days {
-  margin-bottom: 20px;
-}
-
-#days td.hit,
-#days td.miss {
-  font-variant-numeric: tabular-nums;
-}
-
-#warning {
-  color: #eaeaea;
-}
+* { box-sizing: border-box; }
+body { margin: 0; background: #05080a; color: #39ff14; font: 16px/1.5 Consolas, "Courier New", monospace; }
+#rain { position: fixed; inset: 0; z-index: -1; opacity: 0.35; }
+.container { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+header { text-align: center; padding: 32px 0 16px; }
+h1 { margin: 0; color: #00f0ff; font-size: clamp(28px, 8vw, 48px); text-shadow: 0 0 12px #00f0ff, 3px 0 #ff2bd6; }
+h2 { margin: 4px 0; font-size: 16px; }
+a { color: #ff2bd6; }
+#main_content { background: rgba(5, 8, 10, 0.9); border: 1px solid #ff2bd6; box-shadow: 0 0 18px #ff2bd655; padding: 16px 20px; margin-bottom: 32px; }
+h3 { color: #00f0ff; text-transform: uppercase; }
+#points { font-size: 36px; margin: 0; color: #ff2bd6; text-shadow: 0 0 10px #ff2bd6; }
+ul { list-style: none; padding: 0; }
+li { border-left: 3px solid #39ff14; background: #10201a; padding: 6px 10px; margin-bottom: 6px; }
+[hidden] { display: none !important; }

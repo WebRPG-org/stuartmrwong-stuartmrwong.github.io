@@ -4,19 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="X-UA-Compatible" content="chrome=1">
-
-    <link rel="stylesheet" type="text/css" href="../stylesheets/stylesheet.css" media="screen">
-    <link rel="stylesheet" type="text/css" href="../stylesheets/pygment_trac.css" media="screen">
     <link rel="stylesheet" type="text/css" href="habits.css" media="screen">
 
     <title>Habit tracker — Stuart Wong</title>
   </head>
 
   <body>
+    <canvas id="rain" aria-hidden="true"></canvas>
     <header>
       <div class="container">
-        <h1><a href="../">Stuart Wong</a></h1>
-        <h2>Habit tracker</h2>
+        <h1>HABIT//MATRIX</h1>
+        <h2><a href="../">Stuart Wong</a></h2>
       </div>
     </header>
 
@@ -38,5 +36,23 @@
 
     <noscript>This page needs JavaScript to total the habit log.</noscript>
     <script type="module" src="app.js"></script>
+    <script>
+      const c = document.getElementById("rain"), x = c.getContext("2d");
+      let drops = [];
+      function size() {
+        c.width = innerWidth; c.height = innerHeight;
+        drops = Array.from({ length: Math.ceil(c.width / 16) }, () => Math.random() * c.height);
+      }
+      function draw() {
+        x.fillStyle = "rgba(5,8,10,0.12)"; x.fillRect(0, 0, c.width, c.height);
+        x.fillStyle = "#39ff14"; x.font = "14px monospace";
+        drops.forEach((y, i) => {
+          x.fillText("01アイウエオカキクケコ$#%&"[Math.random() * 16 | 0], i * 16, y);
+          drops[i] = y > c.height && Math.random() > 0.97 ? 0 : y + 16;
+        });
+      }
+      size(); addEventListener("resize", size);
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(draw, 70);
+    </script>
   </body>
 </html>
