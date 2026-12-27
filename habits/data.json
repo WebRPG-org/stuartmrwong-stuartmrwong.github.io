@@ -14,16 +14,17 @@
       "Brushed teeth (AM)",
       "Did PT",
       "Exercised",
-      "Ate a vegetable"
+      "Ate a vegetable",
+      "Ate a nut"
     ]
   },
   "bought": [],
   "days": {
     "2026-12-26": 4,
     "2026-12-25": 2,
-    "2026-12-27": 4
+    "2026-12-27": 5
   },
-  "balance": 10,
+  "balance": 11,
   "streak": 3,
   "prizes": {
     "Coffee out": 100,
