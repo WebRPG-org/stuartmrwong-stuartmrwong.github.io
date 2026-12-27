@@ -1,28 +1,21 @@
 {
-  "source": "sample",
-  "days": [
-    { "date": "2026-12-08", "sleepHours": 7.6, "workout": true },
-    { "date": "2026-12-10", "sleepHours": 8.1, "workout": false },
-    { "date": "2026-12-11", "sleepHours": 7.4, "workout": false },
-    { "date": "2026-12-12", "sleepHours": 5.5, "workout": true },
-    { "date": "2026-12-13", "sleepHours": 6.2, "workout": true },
-    { "date": "2026-12-14", "sleepHours": 7.0, "workout": true },
-    { "date": "2026-12-15", "sleepHours": 7.8, "workout": true },
-    { "date": "2026-12-16", "sleepHours": 8.1, "workout": true },
-    { "date": "2026-12-17", "sleepHours": 7.4, "workout": true },
-    { "date": "2026-12-18", "sleepHours": 9.0, "workout": true },
-    { "date": "2026-12-19", "sleepHours": 7.1, "workout": true },
-    { "date": "2026-12-20", "sleepHours": 8.3, "workout": true },
-    { "date": "2026-12-21", "sleepHours": 7.6, "workout": true },
-    { "date": "2026-12-22", "sleepHours": 6.4, "workout": true },
-    { "date": "2026-12-23", "sleepHours": 8.0, "workout": true },
-    { "date": "2026-12-24", "sleepHours": 7.5, "workout": true }
-  ],
-  "prizes": [
-    { "id": "coffee", "name": "Coffee out", "cost": 40 },
-    { "id": "paperback", "name": "Used paperback", "cost": 80 },
-    { "id": "dinner", "name": "Dinner out", "cost": 200 },
-    { "id": "shoes", "name": "New workout shoes", "cost": 500 }
-  ],
-  "redeemed": ["coffee"]
+  "log": {
+    "2026-12-26": [
+      "Brushed teeth (AM)",
+      "Ate a vegetable"
+    ]
+  },
+  "bought": [],
+  "days": {
+    "2026-12-26": 10
+  },
+  "balance": 10,
+  "streak": 1,
+  "prizes": {
+    "Coffee out": 100,
+    "Used paperback": 250,
+    "Dinner out": 600,
+    "New workout shoes": 1500
+  },
+  "updated": "2026-12-26"
 }
