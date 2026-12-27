@@ -12,16 +12,17 @@
     ],
     "2026-12-27": [
       "Brushed teeth (AM)",
-      "Did PT"
+      "Did PT",
+      "Exercised"
     ]
   },
   "bought": [],
   "days": {
     "2026-12-26": 20,
     "2026-12-25": 10,
-    "2026-12-27": 10
+    "2026-12-27": 15
   },
-  "balance": 40,
+  "balance": 45,
   "streak": 3,
   "prizes": {
     "Coffee out": 100,
