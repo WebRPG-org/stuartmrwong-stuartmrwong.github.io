@@ -1,50 +1,159 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
-    <link rel="stylesheet" type="text/css" href="habits.css?v=3" media="screen">
-
-    <title>Habit tracker — Stuart Wong</title>
-  </head>
-
-  <body>
-    <canvas id="rain" aria-hidden="true"></canvas>
-    <main>
-      <h1>HABIT//MATRIX</h1>
-      <p><a href="../">Stuart Wong</a></p>
-      <p id="summary">Loading the habit log…</p>
-      <div id="report" hidden>
-        <p><b id="points"></b> <span id="streak"></span></p>
-        <h3 id="latest"></h3>
-        <ul id="habits" class="tiles"></ul>
-        <h3>Last 7 days (habits done)</h3>
-        <ul id="days" class="week"></ul>
-        <h3>Prize shop</h3>
-        <ul id="shop" class="shop"></ul>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habit Garden — stuartmrwong.com/habits</title>
+  <link rel="stylesheet" href="habits.css?v=5">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div>
+        <div class="title-row">
+          <h1>Habit Garden</h1>
+          <a href="../">stuartmrwong.com</a>
+        </div>
+        <p class="subtitle" id="summary">Loading the habit log…</p>
       </div>
-    </main>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Balance</div>
+          <div class="stat-value" id="header-balance">—</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-label">Streak</div>
+          <div class="stat-value streak" id="header-streak">—</div>
+        </div>
+      </div>
+    </header>
 
-    <noscript>This page needs JavaScript to total the habit log.</noscript>
-    <script type="module" src="app.js?v=3"></script>
-    <script>
-      const c = document.getElementById("rain"), x = c.getContext("2d");
-      let drops = [];
-      function size() {
-        c.width = innerWidth; c.height = innerHeight;
-        drops = Array.from({ length: Math.ceil(c.width / 16) }, () => Math.random() * c.height);
-      }
-      function draw() {
-        x.fillStyle = "rgba(5,8,10,0.12)"; x.fillRect(0, 0, c.width, c.height);
-        x.fillStyle = "#39ff14"; x.font = "14px monospace";
-        drops.forEach((y, i) => {
-          x.fillText("01アイウエオカキクケコ$#%&"[Math.random() * 16 | 0], i * 16, y);
-          drops[i] = y > c.height && Math.random() > 0.97 ? 0 : y + 16;
-        });
-      }
-      size(); addEventListener("resize", size);
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(draw, 70);
-    </script>
-  </body>
+    <!-- Primary Tabs -->
+    <div class="toolbar">
+      <div class="tab-group" role="tablist">
+        <button id="tab-garden" class="tab-btn active" type="button">🌿 Garden + Trees</button>
+        <button id="tab-audit" class="tab-btn" type="button">📊 Audit &amp; Graphs</button>
+      </div>
+      <div class="live-badge">
+        <span class="dot"></span>
+        <span id="live-status">Syncing…</span>
+      </div>
+    </div>
+
+    <!-- Section 1: Garden + Trees -->
+    <section id="section-garden" class="card">
+      <div class="card-head">
+        <div>
+          <h2>Visual Growth</h2>
+          <p class="muted" id="garden-subtitle">Plants grow taller, sprout leaves, and bloom as you complete each habit this month.</p>
+        </div>
+        <div class="tab-group">
+          <button id="view-flowers" class="tab-btn active" type="button">🌸 Flower Garden</button>
+          <button id="view-trees" class="tab-btn" type="button">🌳 Branching Trees</button>
+        </div>
+      </div>
+
+      <!-- Flowers Stage -->
+      <div id="stage-flowers" class="svg-stage">
+        <svg id="flowers-svg" viewBox="0 0 880 260" class="stage-svg" role="img" aria-label="Habit Flower Garden"></svg>
+        <div class="stage-footer">
+          <div class="legend">
+            <span>Seed (0%)</span>
+            <span>• Sprout (1–24%)</span>
+            <span>• Bud (25–47%)</span>
+            <span>• Bloom (48–64%)</span>
+            <span>• Double (65–79%)</span>
+            <span class="gold">• Triple Bloom (80–100%)</span>
+          </div>
+          <span id="flowers-hover-readout" class="readout">Hover any flower for details</span>
+        </div>
+      </div>
+
+      <!-- Trees Stage -->
+      <div id="stage-trees" class="svg-stage" hidden>
+        <svg id="trees-svg" viewBox="0 0 880 290" class="stage-svg" role="img" aria-label="Branching Habit Trees by Group"></svg>
+        <div class="stage-footer">
+          <div class="legend">
+            <span>Each tree represents a group (Body, Food, Mind)</span>
+            <span>• New branch grows as you stay consistent</span>
+          </div>
+          <span id="trees-summary-readout" class="readout"></span>
+        </div>
+      </div>
+
+      <p class="note">
+        Scoring rule: Foods are worth <strong>0.5 pt</strong>, other habits <strong>1 pt</strong>, and completing all 11 in a single day earns a <strong class="green">+10 pt bonus</strong>.
+      </p>
+    </section>
+
+    <!-- Section 2: Audit & Graphs -->
+    <section id="section-audit" hidden>
+      <div class="audit-grid">
+        <div class="card">
+          <div class="card-head compact">
+            <div>
+              <h2>Daily Points</h2>
+              <p class="muted" id="daily-chart-subtitle">Hover bars to audit exact habits</p>
+            </div>
+            <span class="pill">Max possible: 18 pts/day</span>
+          </div>
+          <div class="chart-box">
+            <svg id="daily-chart-svg" viewBox="0 0 480 210" class="stage-svg"></svg>
+            <div id="chart-tooltip" class="tooltip" hidden></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head compact">
+            <div>
+              <h2>Completion Rates</h2>
+              <p class="muted" id="completion-subtitle">Across logged days</p>
+            </div>
+            <span class="muted small">Body / Food / Mind</span>
+          </div>
+          <div id="completion-bars" class="completion-list"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-head compact">
+          <div>
+            <h2>Audit Log Matrix</h2>
+            <p class="muted">Every logged date, all 11 habits, and verified daily points.</p>
+          </div>
+          <div class="legend">
+            <span><strong class="green">✓</strong> Done</span>
+            <span><strong class="missed">·</strong> Missed</span>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead id="audit-thead"></thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prize Shop -->
+    <section class="card" style="margin-top: 20px;">
+      <div class="card-head compact">
+        <div class="title-row">
+          <h2>Prize Shop</h2>
+          <span class="pill">Balance: <strong id="shop-balance">0</strong> pts</span>
+        </div>
+        <p class="muted">Progress updates automatically as you earn points</p>
+      </div>
+      <div id="prize-grid" class="prize-grid"></div>
+    </section>
+
+    <footer>
+      Habit Garden · <a href="../">stuartmrwong.com/habits</a>
+    </footer>
+  </div>
+
+  <script src="app.js?v=5"></script>
+</body>
 </html>

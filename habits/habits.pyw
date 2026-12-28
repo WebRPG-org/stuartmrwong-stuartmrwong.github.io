@@ -7,14 +7,16 @@ from tkinter import messagebox
 FOLDER = Path(__file__).resolve().parent
 DATA = FOLDER / "data.json"
 HABITS = ["Brushed teeth (AM)", "Brushed teeth (PM)", "Did PT", "Exercised", "Ate a vegetable",
-          "Ate a fruit", "Ate a whole grain", "Ate a nut", "Ate a bean"]
-GROUPS = {"Body": HABITS[:4], "Food": HABITS[4:]}
+          "Ate a fruit", "Ate a whole grain", "Ate a nut", "Ate a bean",
+          "Ate a berry", "Studied Japanese"]
+GROUPS = {"Body": HABITS[:4], "Food": HABITS[4:10], "Mind": HABITS[10:]}
 CUES = dict(zip(HABITS, [
     "after I get out of bed", "after dinner", "whenever I'm in the kitchen",
     "after I change out of work clothes", "with lunch", "with breakfast",
-    "at breakfast", "as an afternoon snack", "with dinner"]))
-PRIZES = {"Coffee out": 100, "Used paperback": 250, "Dinner out": 600, "New workout shoes": 1500}
-POINTS, ALL_BONUS = 1, 10
+    "at breakfast", "as an afternoon snack", "with dinner",
+    "with yogurt or cereal", "with my morning coffee"]))
+PRIZES = {"Small toy": 100, "Video game": 200, "Large toy": 500, "New PC": 3000}
+ALL_BONUS = 10
 
 def git(*args):
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -30,7 +32,7 @@ def load():
 
 def summarize(data):
     log = data["log"]
-    days = {d: len(h) * POINTS + (ALL_BONUS if len(h) == len(HABITS) else 0) for d, h in log.items()}
+    days = {d: sum(0.5 if x in GROUPS["Food"] else 1 for x in h) + (ALL_BONUS if len(h) == len(HABITS) else 0) for d, h in log.items()}
     # Streak counts days you showed up. One missed day is allowed, two in a row ends it.
     streak, misses, day = 0, 0, date.today()
     if not log.get(day.isoformat()):
@@ -53,7 +55,7 @@ def publish(message):
         git("commit", "--allow-empty", "-m", message, "--", "data.json")
         git("pull", "--rebase", "--autostash")
         git("push")
-        messagebox.showinfo("Saved", f"Published! {data['balance']} points, streak {data['streak']}.")
+        messagebox.showinfo("Saved", f"Published! {data['balance']:g} points, streak {data['streak']}.")
     except Exception as e:
         messagebox.showerror("Saved on this PC, but not published", str(e))
     refresh()
@@ -66,7 +68,7 @@ def refresh():
     for name, var in checks.items():
         var.set(name in done)
     summarize(data)
-    status.set(f"{data['balance']} points  |  streak: {data['streak']} days")
+    status.set(f"{data['balance']:g} points  |  streak: {data['streak']} days")
 
 def save():
     data["log"][chosen_date()] = [n for n, v in checks.items() if v.get()]
@@ -75,7 +77,7 @@ def save():
 def buy(name, cost):
     summarize(data)
     if data["balance"] < cost:
-        messagebox.showinfo("Not yet", f"{cost - data['balance']} more points to go.")
+        messagebox.showinfo("Not yet", f"{cost - data['balance']:g} more points to go.")
     elif messagebox.askyesno("Buy prize", f"Spend {cost} points on {name}?"):
         data["bought"].append({"name": name, "cost": cost, "date": date.today().isoformat()})
         publish("Bought a prize")
@@ -128,12 +130,15 @@ for group, names in GROUPS.items():
         add(tk.Checkbutton(root, text=f"{name}  -  {CUES[name]}", variable=checks[name]))
 add(tk.Button(root, text="[ SAVE AND PUBLISH ]", command=save, bg=PINK, fg=BG, font=("Consolas", 12, "bold")))
 add(tk.Label(root, justify="left", fg="#6f9f7f", font=("Consolas", 9), text=(
-    f"Each habit is worth {POINTS} point.\n"
+    "Foods are worth 0.5 point, other habits 1 point.\n"
     f"Bonus: tick all {len(HABITS)} in one day for {ALL_BONUS} extra points.\n"
     "Streak: counts days with at least one habit. One missed day is OK,\n"
     "but two in a row resets it. The streak gives no extra points.")))
 add(tk.Label(root, text="> PRIZE SHOP", fg=CYAN))
-for name, cost in PRIZES.items():
-    add(tk.Button(root, text=f"{name} ({cost})", command=lambda n=name, c=cost: buy(n, c)))
+shop = tk.Frame(root)
+add(shop)
+for i, (name, cost) in enumerate(PRIZES.items()):
+    tk.Button(shop, text=f"{name} ({cost})", command=lambda n=name, c=cost: buy(n, c)).grid(
+        row=i // 2, column=i % 2, padx=3, pady=3, sticky="ew")
 refresh()
 root.mainloop()
