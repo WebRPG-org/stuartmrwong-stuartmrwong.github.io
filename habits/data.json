@@ -19,16 +19,20 @@
       "Ate a fruit",
       "Ate a nut",
       "Ate a bean"
+    ],
+    "2026-12-28": [
+      "Brushed teeth (AM)"
     ]
   },
   "bought": [],
   "days": {
     "2026-12-26": 4,
     "2026-12-25": 2,
-    "2026-12-27": 8
+    "2026-12-27": 8,
+    "2026-12-28": 1
   },
-  "balance": 14,
-  "streak": 3,
+  "balance": 15,
+  "streak": 4,
   "prizes": {
     "Coffee out": 100,
     "Used paperback": 250,
