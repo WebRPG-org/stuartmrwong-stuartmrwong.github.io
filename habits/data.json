@@ -27,6 +27,7 @@
       "Ate a fruit",
       "Ate a whole grain",
       "Ate a nut",
+      "Ate a bean",
       "Ate a berry",
       "Studied Japanese"
     ]
@@ -36,9 +37,9 @@
     "2026-12-26": 3.5,
     "2026-12-25": 1.5,
     "2026-12-27": 6.0,
-    "2026-12-28": 5.5
+    "2026-12-28": 6.0
   },
-  "balance": 16.5,
+  "balance": 17.0,
   "streak": 4,
   "prizes": {
     "Coffee out": 100,
