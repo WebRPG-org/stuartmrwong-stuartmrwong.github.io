@@ -15,6 +15,7 @@
       "Did PT",
       "Exercised",
       "Ate a vegetable",
+      "Ate a fruit",
       "Ate a nut"
     ]
   },
@@ -22,9 +23,9 @@
   "days": {
     "2026-12-26": 4,
     "2026-12-25": 2,
-    "2026-12-27": 5
+    "2026-12-27": 6
   },
-  "balance": 11,
+  "balance": 12,
   "streak": 3,
   "prizes": {
     "Coffee out": 100,
