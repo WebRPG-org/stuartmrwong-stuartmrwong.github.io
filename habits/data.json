@@ -23,6 +23,7 @@
     "2026-12-28": [
       "Brushed teeth (AM)",
       "Did PT",
+      "Exercised",
       "Ate a vegetable",
       "Ate a fruit",
       "Ate a whole grain",
@@ -37,15 +38,15 @@
     "2026-12-26": 3.5,
     "2026-12-25": 1.5,
     "2026-12-27": 6.0,
-    "2026-12-28": 6.0
+    "2026-12-28": 7.0
   },
-  "balance": 17.0,
+  "balance": 18.0,
   "streak": 4,
   "prizes": {
-    "Coffee out": 100,
-    "Used paperback": 250,
-    "Dinner out": 600,
-    "New workout shoes": 1500
+    "Small toy": 100,
+    "Video game": 200,
+    "Large toy": 500,
+    "New PC": 3000
   },
   "updated": "2026-12-28"
 }
