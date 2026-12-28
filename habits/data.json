@@ -17,16 +17,17 @@
       "Exercised",
       "Ate a vegetable",
       "Ate a fruit",
-      "Ate a nut"
+      "Ate a nut",
+      "Ate a bean"
     ]
   },
   "bought": [],
   "days": {
     "2026-12-26": 4,
     "2026-12-25": 2,
-    "2026-12-27": 7
+    "2026-12-27": 8
   },
-  "balance": 13,
+  "balance": 14,
   "streak": 3,
   "prizes": {
     "Coffee out": 100,
@@ -34,5 +35,5 @@
     "Dinner out": 600,
     "New workout shoes": 1500
   },
-  "updated": "2026-12-27"
+  "updated": "2026-12-28"
 }
