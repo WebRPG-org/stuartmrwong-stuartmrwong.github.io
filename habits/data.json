@@ -21,7 +21,8 @@
       "Ate a bean"
     ],
     "2026-12-28": [
-      "Brushed teeth (AM)"
+      "Brushed teeth (AM)",
+      "Ate a vegetable"
     ]
   },
   "bought": [],
@@ -29,9 +30,9 @@
     "2026-12-26": 4,
     "2026-12-25": 2,
     "2026-12-27": 8,
-    "2026-12-28": 1
+    "2026-12-28": 2
   },
-  "balance": 15,
+  "balance": 16,
   "streak": 4,
   "prizes": {
     "Coffee out": 100,
