@@ -12,6 +12,7 @@
     ],
     "2026-12-27": [
       "Brushed teeth (AM)",
+      "Brushed teeth (PM)",
       "Did PT",
       "Exercised",
       "Ate a vegetable",
@@ -23,9 +24,9 @@
   "days": {
     "2026-12-26": 4,
     "2026-12-25": 2,
-    "2026-12-27": 6
+    "2026-12-27": 7
   },
-  "balance": 12,
+  "balance": 13,
   "streak": 3,
   "prizes": {
     "Coffee out": 100,
