@@ -32,6 +32,10 @@
       "Ate a bean",
       "Ate a berry",
       "Studied Japanese"
+    ],
+    "2026-12-29": [
+      "Brushed teeth (AM)",
+      "Studied Japanese"
     ]
   },
   "bought": [],
@@ -39,10 +43,11 @@
     "2026-12-26": 3.5,
     "2026-12-25": 1.5,
     "2026-12-27": 6.0,
-    "2026-12-28": 18.0
+    "2026-12-28": 18.0,
+    "2026-12-29": 2
   },
-  "balance": 29.0,
-  "streak": 4,
+  "balance": 31.0,
+  "streak": 5,
   "prizes": {
     "Small toy": 100,
     "Video game": 200,
