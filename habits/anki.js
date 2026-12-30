@@ -11,12 +11,12 @@
   }));
 
   function graph(rows, index, label, color) {
-    const left = 56, width = 814, step = width / rows.length;
+    const left = 56, width = 500, step = width / rows.length;
     const top = Math.max(4, Math.ceil(Math.max(...rows.map((r) => r[index])) / 4) * 4);
     let s = "";
     for (let i = 0; i <= 4; i++) {
       const y = 180 - i * 40;
-      s += `<path d="M${left} ${y}H870" stroke="#293241"/><text x="${left - 6}" y="${y + 4}" text-anchor="end">${(top * i) / 4}</text>`;
+      s += `<path d="M${left} ${y}H556" stroke="#293241"/><text x="${left - 6}" y="${y + 4}" text-anchor="end">${(top * i) / 4}</text>`;
     }
     const every = Math.ceil(rows.length / 6);
     rows.forEach((row, i) => {
@@ -25,8 +25,8 @@
         `<rect class="hit" data-i="${i}" x="${x}" y="20" width="${step}" height="160" fill="transparent"/>`;
       if (i % every === 0) s += `<text x="${x + step / 2}" y="198" text-anchor="middle">${row[0].slice(5)}</text>`;
     });
-    return `<svg viewBox="0 0 880 225" width="100%" fill="#8a96a8" font-size="12"><path d="M${left} 20V180H870" stroke="#8a96a8" fill="none"/>${s}` +
-      `<text x="463" y="219" text-anchor="middle">Date (month-day)</text><text transform="translate(12 100) rotate(-90)" text-anchor="middle">${label}</text></svg>`;
+    return `<svg viewBox="0 0 570 225" width="100%" fill="#8a96a8" font-size="12"><path d="M${left} 20V180H556" stroke="#8a96a8" fill="none"/>${s}` +
+      `<text x="306" y="219" text-anchor="middle">Date (month-day)</text><text transform="translate(12 100) rotate(-90)" text-anchor="middle">${label}</text></svg>`;
   }
 
   function donut(counts) {
@@ -46,7 +46,7 @@
     .then((r) => r.json())
     .then((d) => {
       if (!d.anki) {
-        el("anki-minutes").textContent = "No Anki data yet. Save and publish from the app.";
+        el("anki-cards").textContent = "No Anki data yet. Save and publish from the app.";
         return;
       }
       el("anki-donut").innerHTML = d.anki_cards ? donut(d.anki_cards) : "Save and publish to load card counts.";
@@ -57,7 +57,6 @@
           const day = new Date(end - (range - 1 - i) * 86400000).toISOString().slice(0, 10);
           return [day, ...(d.anki[day] || [0, 0])];
         });
-        el("anki-minutes").innerHTML = graph(rows, 1, "Minutes", "#4d8fe0");
         el("anki-cards").innerHTML = graph(rows, 2, "Reviews", "#55b874");
       }
       const buttons = document.querySelectorAll("[data-range]");
@@ -67,7 +66,7 @@
       }));
       el("section-anki").addEventListener("pointerover", (event) => {
         const row = rows[event.target.dataset?.i];
-        if (row) el("anki-readout").textContent = `${row[0]}: ${row[1]} minutes · ${row[2]} reviews`;
+        if (row) el("anki-readout").textContent = `${row[0]}: ${row[2]} reviews`;
       });
       draw(30);
     });
