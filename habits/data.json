@@ -640,5 +640,13 @@
       19.8,
       111
     ]
+  },
+  "anki_cards": {
+    "New": 8311,
+    "Learning": 284,
+    "Relearning": 30,
+    "Young": 1277,
+    "Mature": 1504,
+    "Suspended": 18
   }
 }
