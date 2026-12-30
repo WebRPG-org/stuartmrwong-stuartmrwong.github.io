@@ -35,6 +35,7 @@
       <div class="tab-group" role="tablist">
         <button id="tab-garden" class="tab-btn active" type="button">🌿 Garden + Trees</button>
         <button id="tab-audit" class="tab-btn" type="button">📊 Audit &amp; Graphs</button>
+        <button id="tab-anki" class="tab-btn" type="button">🧠 Anki</button>
       </div>
       <div class="live-badge">
         <span class="dot"></span>
@@ -138,6 +139,14 @@
     </section>
 
     <!-- Prize Shop -->
+    <section id="section-anki" class="card" hidden>
+      <h2>Anki: last 30 days</h2>
+      <h3>Minutes studied per day</h3>
+      <div id="anki-minutes"></div>
+      <h3>Reviews per day</h3>
+      <div id="anki-cards"></div>
+    </section>
+
     <section class="card" style="margin-top: 20px;">
       <div class="card-head compact">
         <div class="title-row">
@@ -155,5 +164,6 @@
   </div>
 
   <script src="app.js?v=5"></script>
+  <script src="anki.js?v=1"></script>
 </body>
 </html>

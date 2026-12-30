@@ -1,6 +1,6 @@
 """Habit check-in. Keep this file in your website's habits folder."""
-import json, random, subprocess, tkinter as tk
-from datetime import date, timedelta
+import json, os, random, sqlite3, subprocess, tkinter as tk
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from tkinter import messagebox
 
@@ -23,6 +23,36 @@ def git(*args):
     r = subprocess.run(["git", *args], cwd=FOLDER, capture_output=True, text=True, creationflags=flags)
     if r.returncode:
         raise RuntimeError(r.stderr or r.stdout)
+
+def sync_anki(data):
+    """Adds up Anki reviews per day. Returns a short note for the save message."""
+    files = list(Path(os.environ.get("APPDATA", ""), "Anki2").glob("*/collection.anki2"))
+    if not files:
+        return "Anki collection not found."
+    totals = {}
+    try:
+        for file in files:
+            db = sqlite3.connect(file.as_uri() + "?mode=ro", uri=True, timeout=2)
+            try:
+                rows = db.execute("select id, time from revlog where ease > 0").fetchall()
+            finally:
+                db.close()
+            for stamp, ms in rows:  # Anki's day starts at 4am
+                day = (datetime.fromtimestamp(stamp / 1000) - timedelta(hours=4)).date().isoformat()
+                total = totals.setdefault(day, [0, 0])
+                total[0] += ms / 60000
+                total[1] += 1
+    except sqlite3.Error as e:
+        return f"Anki stats NOT refreshed (close Anki and save again): {e}"
+    data["anki"] = {d: [round(m, 1), n] for d, (m, n) in sorted(totals.items())}
+    # Auto-tick only from the day the tracker started, so old history earns no points.
+    start = min(data["log"], default=date.today().isoformat())
+    for day in data["anki"]:
+        if day >= start:
+            done = data["log"].setdefault(day, [])
+            if "Studied Japanese" not in done:
+                done.append("Studied Japanese")
+    return "Anki stats refreshed."
 
 def load():
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
@@ -48,6 +78,7 @@ def summarize(data):
                 prizes=PRIZES, updated=date.today().isoformat())
 
 def publish(message):
+    note = sync_anki(data)
     summarize(data)
     DATA.write_text(json.dumps(data, indent=2), encoding="utf-8")
     try:
@@ -55,7 +86,7 @@ def publish(message):
         git("commit", "--allow-empty", "-m", message, "--", "data.json")
         git("pull", "--rebase", "--autostash")
         git("push")
-        messagebox.showinfo("Saved", f"Published! {data['balance']:g} points, streak {data['streak']}.")
+        messagebox.showinfo("Saved", f"Published! {data['balance']:g} points, streak {data['streak']}.\n{note}")
     except Exception as e:
         messagebox.showerror("Saved on this PC, but not published", str(e))
     refresh()
@@ -109,6 +140,7 @@ try:
 except Exception as e:
     messagebox.showwarning("Couldn't sync", str(e))
 data = load()
+sync_anki(data)
 which, status = tk.IntVar(value=0), tk.StringVar()
 checks = {name: tk.BooleanVar() for name in HABITS}
 
