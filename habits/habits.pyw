@@ -30,11 +30,19 @@ def sync_anki(data):
     if not files:
         return "Anki collection not found."
     totals = {}
+    cards = dict.fromkeys(["New", "Learning", "Relearning", "Young", "Mature", "Suspended"], 0)
     try:
         for file in files:
             db = sqlite3.connect(file.as_uri() + "?mode=ro", uri=True, timeout=2)
             try:
                 rows = db.execute("select id, time from revlog where ease > 0").fetchall()
+                for kind, queue, interval in db.execute("select type, queue, ivl from cards"):
+                    if queue == -1:
+                        cards["Suspended"] += 1
+                    elif kind == 2:  # review cards: mature from 21 days
+                        cards["Mature" if interval >= 21 else "Young"] += 1
+                    else:
+                        cards[{0: "New", 1: "Learning", 3: "Relearning"}[kind]] += 1
             finally:
                 db.close()
             for stamp, ms in rows:  # Anki's day starts at 4am
@@ -44,6 +52,7 @@ def sync_anki(data):
                 total[1] += 1
     except sqlite3.Error as e:
         return f"Anki stats NOT refreshed (close Anki and save again): {e}"
+    data["anki_cards"] = cards
     data["anki"] = {d: [round(m, 1), n] for d, (m, n) in sorted(totals.items())}
     # Auto-tick only from the day the tracker started, so old history earns no points.
     start = min(data["log"], default=date.today().isoformat())
