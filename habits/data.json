@@ -51,6 +51,7 @@
     ],
     "2026-12-30": [
       "Brushed teeth (AM)",
+      "Brushed teeth (PM)",
       "Did PT",
       "Exercised",
       "Ate a vegetable",
@@ -69,9 +70,9 @@
     "2026-12-27": 7.0,
     "2026-12-28": 18.0,
     "2026-12-29": 18.0,
-    "2026-12-30": 7.0
+    "2026-12-30": 18.0
   },
-  "balance": 57.0,
+  "balance": 68.0,
   "streak": 6,
   "prizes": {
     "Small toy": 100,
@@ -642,16 +643,16 @@
       378
     ],
     "2026-12-30": [
-      21.0,
-      115
+      46.6,
+      281
     ]
   },
   "anki_cards": {
-    "New": 8311,
-    "Learning": 284,
-    "Relearning": 30,
-    "Young": 1277,
-    "Mature": 1504,
-    "Suspended": 18
+    "New": 8257,
+    "Learning": 296,
+    "Relearning": 31,
+    "Young": 1259,
+    "Mature": 1560,
+    "Suspended": 21
   }
 }
