@@ -65,6 +65,7 @@
     "2026-12-31": [
       "Brushed teeth (AM)",
       "Did PT",
+      "Exercised",
       "Ate a vegetable",
       "Ate a fruit",
       "Ate a whole grain",
@@ -81,9 +82,9 @@
     "2026-12-28": 18.0,
     "2026-12-29": 18.0,
     "2026-12-30": 18.0,
-    "2026-12-31": 5.5
+    "2026-12-31": 6.5
   },
-  "balance": 73.5,
+  "balance": 74.5,
   "streak": 7,
   "prizes": {
     "Small toy": 100,
