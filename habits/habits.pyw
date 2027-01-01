@@ -15,6 +15,7 @@ CUES = dict(zip(HABITS, [
     "after I change out of work clothes", "with lunch", "with breakfast",
     "at breakfast", "as an afternoon snack", "with dinner",
     "with yogurt or cereal", "with my morning coffee"]))
+LABELS = {"Did PT": "Did Physical Therapy", "Exercised": "Exercise or Rest"}
 PRIZES = {"Small toy": 100, "Video game": 200, "Large toy": 500, "New PC": 3000}
 ALL_BONUS = 10
 
@@ -168,7 +169,7 @@ for text, value in (("Today", 0), ("Yesterday", 1)):
 for group, names in GROUPS.items():
     add(tk.Label(root, text=f"> {group.upper()}", fg=CYAN, font=("Consolas", 12, "bold")))
     for name in names:
-        add(tk.Checkbutton(root, text=f"{name}  -  {CUES[name]}", variable=checks[name]))
+        add(tk.Checkbutton(root, text=f"{LABELS.get(name, name)}  -  {CUES[name]}", variable=checks[name]))
 add(tk.Button(root, text="[ SAVE AND PUBLISH ]", command=save, bg=PINK, fg=BG, font=("Consolas", 12, "bold")))
 add(tk.Label(root, justify="left", fg="#6f9f7f", font=("Consolas", 9), text=(
     "Foods are worth 0.5 point, other habits 1 point.\n"

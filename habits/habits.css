@@ -238,3 +238,23 @@ color: #657185;
 }
 
 [hidden] { display: none !important; }
+[hidden] { display: none !important; }
+.cal-nav { display: flex; justify-content: center; align-items: center; gap: 20px; }
+#cal-filters { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 10px 0; }
+.chip { border: 1px solid var(--c); color: var(--c); background: transparent; border-radius: 4px; padding: 1px 5px; font: bold 10px Arial, sans-serif; }
+.chip.on { background: var(--c); color: #0d1117; }
+.chip.off { border-style: dashed; opacity: 0.55; }
+button.chip { font-size: 12px; padding: 4px 8px; cursor: pointer; }
+#cal-summary { text-align: center; }
+.cal-layout { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+#cal-grid { flex: 4 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+#cal-pies { flex: 1 1 180px; display: grid; gap: 7px; font-size: 12px; }
+.dow { text-align: center; font-size: 12px; }
+.day { min-height: 84px; border: 1px solid var(--border); border-radius: 6px; padding: 4px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 2px; overflow: hidden; }
+.day-head { width: 100%; display: flex; justify-content: space-between; font-size: 12px; }
+.day.perfect { border: 2px solid #ffd84d; background: #4a3b08; box-shadow: 0 0 10px #ffd84d99; }
+.star { width: 100%; color: #ffd84d; font-weight: bold; font-size: 11px; }
+.day.all { background: #15472a; border-color: #4ade80; }
+.day.some { background: #3d2e10; border-color: #d99a2b; }
+.pie-row { display: flex; align-items: center; gap: 8px; }
+.pie { width: 28px; height: 28px; border-radius: 50%; flex: none; }

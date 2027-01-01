@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Habit Garden — stuartmrwong.com/habits</title>
-  <link rel="stylesheet" href="habits.css?v=5">
+  <link rel="stylesheet" href="habits.css?v=6">
 </head>
 <body>
   <div class="container">
@@ -33,8 +33,8 @@
     <!-- Primary Tabs -->
     <div class="toolbar">
       <div class="tab-group" role="tablist">
-        <button id="tab-garden" class="tab-btn active" type="button">🌿 Garden + Trees</button>
-        <button id="tab-audit" class="tab-btn" type="button">📊 Audit &amp; Graphs</button>
+        <button id="tab-audit" class="tab-btn active" type="button">📅 Audit</button>
+        <button id="tab-garden" class="tab-btn" type="button">🌸 Flowers</button>
         <button id="tab-anki" class="tab-btn" type="button">🧠 Anki</button>
       </div>
       <div class="live-badge">
@@ -44,7 +44,7 @@
     </div>
 
     <!-- Section 1: Garden + Trees -->
-    <section id="section-garden" class="card">
+    <section id="section-garden" class="card" hidden>
       <div class="card-head">
         <div>
           <h2>Visual Growth</h2>
@@ -90,57 +90,19 @@
     </section>
 
     <!-- Section 2: Audit & Graphs -->
-    <section id="section-audit" hidden>
-      <div class="audit-grid">
-        <div class="card">
-          <div class="card-head compact">
-            <div>
-              <h2>Daily Points</h2>
-              <p class="muted" id="daily-chart-subtitle">Hover bars to audit exact habits</p>
-            </div>
-            <span class="pill">Max possible: 18 pts/day</span>
-          </div>
-          <div class="chart-box">
-            <svg id="daily-chart-svg" viewBox="0 0 480 210" class="stage-svg"></svg>
-            <div id="chart-tooltip" class="tooltip" hidden></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head compact">
-            <div>
-              <h2>Completion Rates</h2>
-              <p class="muted" id="completion-subtitle">Across logged days</p>
-            </div>
-            <span class="muted small">Body / Food / Mind</span>
-          </div>
-          <div id="completion-bars" class="completion-list"></div>
-        </div>
+    <section id="section-audit" class="card">
+      <div class="cal-nav">
+        <button type="button" class="tab-btn" id="cal-prev" aria-label="Previous month">‹</button>
+        <h2 id="cal-title"></h2>
+        <button type="button" class="tab-btn" id="cal-next" aria-label="Next month">›</button>
       </div>
-
-      <div class="card" style="margin-top: 20px;">
-        <div class="card-head compact">
-          <div>
-            <h2>Audit Log Matrix</h2>
-            <p class="muted">Every logged date, all 11 habits, and verified daily points.</p>
-          </div>
-          <div class="legend">
-            <span><strong class="green">✓</strong> Done</span>
-            <span><strong class="missed">·</strong> Missed</span>
-          </div>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead id="audit-thead"></thead>
-            <tbody id="audit-tbody"></tbody>
-          </table>
-        </div>
-      </div>
+      <div id="cal-filters"></div>
+      <p id="cal-summary" class="muted"></p>
+      <div class="cal-layout"><div id="cal-grid"></div><div id="cal-pies"></div></div>
     </section>
 
-    <!-- Prize Shop -->
     <section id="section-anki" class="card" hidden>
-      <h2>Anki</h2>
+      <h2>Anki - Japanese Flashcards</h2>
       <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
         <div style="flex:1 1 220px;max-width:280px">
           <h3>Card counts</h3>
@@ -159,7 +121,7 @@
       </div>
     </section>
 
-    <section id="section-shop" class="card" style="margin-top: 20px;">
+    <section id="section-shop" hidden class="card" style="margin-top: 20px;">
       <div class="card-head compact">
         <div class="title-row">
           <h2>Prize Shop</h2>
@@ -175,7 +137,8 @@
     </footer>
   </div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
   <script src="anki.js?v=3"></script>
+  <script src="calendar.js?v=1"></script>
 </body>
 </html>

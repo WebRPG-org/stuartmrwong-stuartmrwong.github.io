@@ -1,8 +1,8 @@
 const HABITS = [
   { name: "Brushed teeth (AM)", short: "Teeth AM", group: "Body", color: "#e4577a", pts: 1 },
   { name: "Brushed teeth (PM)", short: "Teeth PM", group: "Body", color: "#a77be8", pts: 1 },
-  { name: "Did PT", short: "PT", group: "Body", color: "#f08a24", pts: 1 },
-  { name: "Exercised", short: "Exercise", group: "Body", color: "#ee5c5c", pts: 1 },
+  { name: "Did PT", label: "Physical Therapy", short: "Phys. Therapy", group: "Body", color: "#f08a24", pts: 1 },
+  { name: "Exercised", label: "Exercise or Rest", short: "Exercise/Rest", group: "Body", color: "#ee5c5c", pts: 1 },
   { name: "Ate a vegetable", short: "Veg", group: "Food", color: "#55b874", pts: 0.5 },
   { name: "Ate a fruit", short: "Fruit", group: "Food", color: "#f2b705", pts: 0.5 },
   { name: "Ate a whole grain", short: "Grain", group: "Food", color: "#d9a441", pts: 0.5 },
@@ -149,7 +149,6 @@ function renderAll(data) {
   $("header-streak").textContent = `${data.streak || 0} days`;
   $("summary").textContent = `Auditable habit log · Last updated ${data.updated || "—"}`;
   $("live-status").textContent = `${monthDates.length} day${monthDates.length === 1 ? "" : "s"} logged in ${currentMonth}`;
-  $("completion-subtitle").textContent = `Across ${dates.length} logged day${dates.length === 1 ? "" : "s"}`;
 
   // 1. Flower Garden (current month)
   const items = HABITS.map(h => {
@@ -201,70 +200,6 @@ function renderAll(data) {
   });
   $("trees-svg").innerHTML = tHtml;
   $("trees-summary-readout").textContent = treeSummaries.join(" · ");
-
-  // 3. Daily Points Chart (recent 14 logged days)
-  const recent = dates.slice(-14);
-  const maxPts = Math.max(8, ...recent.map(d => (data.days && data.days[d]) || 0));
-  const chartBottom = 175, chartTop = 20, chartH = chartBottom - chartTop;
-  let cHtml = "";
-  for (let i = 0; i <= 4; i++) {
-    const val = (maxPts / 4) * i;
-    const y = chartBottom - (val / maxPts) * chartH;
-    cHtml += `<line x1="38" y1="${y}" x2="462" y2="${y}" stroke="#293241" stroke-dasharray="${i === 0 ? 0 : "3 4"}"/>
-      <text x="30" y="${y + 4}" text-anchor="end" font-size="10" fill="#8a96a8" font-family="-apple-system,sans-serif">${val.toFixed(0)}</text>`;
-  }
-  const slotW = 420 / Math.max(1, recent.length);
-  const barW = Math.min(54, slotW * 0.65);
-  recent.forEach((d, i) => {
-    const pts = (data.days && data.days[d]) || 0;
-    const h = (pts / maxPts) * chartH;
-    const x = 40 + i * slotW + (slotW - barW) / 2;
-    const y = chartBottom - h;
-    cHtml += `<g class="daily-bar" style="cursor:pointer" data-date="${d}">
-      <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="#4d8fe0"/>
-      <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="10" font-weight="600" fill="#d7dee8" font-family="-apple-system,sans-serif">${pts.toFixed(1)}</text>
-      <text x="${x + barW / 2}" y="${chartBottom + 18}" text-anchor="middle" font-size="10" fill="#8a96a8" font-family="-apple-system,sans-serif">${d.slice(5)}</text></g>`;
-  });
-  $("daily-chart-svg").innerHTML = cHtml;
-
-  const tooltip = $("chart-tooltip");
-  $("daily-chart-svg").querySelectorAll(".daily-bar").forEach(bar => {
-    bar.addEventListener("mouseenter", () => {
-      const d = bar.dataset.date;
-      const list = data.log[d] || [];
-      tooltip.innerHTML = `<div style="font-weight:600;color:#9cc4ff;margin-bottom:4px">${d} · ${((data.days && data.days[d]) || 0).toFixed(1)} pts</div>
-        <div style="color:#8a96a8;margin-bottom:4px">${list.length} of ${HABITS.length} habits:</div>
-        <div>${list.length ? list.map(h => `• ${h}`).join("<br>") : "None"}</div>`;
-      tooltip.hidden = false;
-    });
-    bar.addEventListener("mousemove", e => {
-      tooltip.style.left = Math.min(window.innerWidth - 270, e.clientX + 14) + "px";
-      tooltip.style.top = Math.min(window.innerHeight - 200, e.clientY + 14) + "px";
-    });
-    bar.addEventListener("mouseleave", () => { tooltip.hidden = true; });
-  });
-
-  // 4. Completion Bars
-  const totalLogged = Math.max(1, dates.length);
-  $("completion-bars").innerHTML = GROUPS.map(g => {
-    const rows = g.habits.map(h => {
-      const count = dates.filter(d => (data.log[d] || []).includes(h.name)).length;
-      const pct = Math.round((count / totalLogged) * 100);
-      return `<div class="bar-row"><div class="bar-meta"><span>${h.name}</span><span class="muted">${count}/${dates.length} · ${pct}%</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${h.color}"></div></div></div>`;
-    }).join("");
-    return `<div><div class="group-label" style="color:${g.color}">${g.name}</div>${rows}</div>`;
-  }).join("");
-
-  // 5. Audit Table
-  $("audit-thead").innerHTML = `<tr><th class="left">Date</th>${HABITS.map(h => `<th class="center" title="${h.name}">${h.short}</th>`).join("")}<th class="right">Points</th></tr>`;
-  $("audit-tbody").innerHTML = [...dates].reverse().map(d => {
-    const done = data.log[d] || [];
-    const pts = (data.days && data.days[d]) || 0;
-    const bonus = done.length === HABITS.length;
-    return `<tr><td class="left"><strong>${d}</strong></td>${HABITS.map(h => `<td class="center">${done.includes(h.name) ? '<span class="green"><strong>✓</strong></span>' : '<span class="missed">·</span>'}</td>`).join("")}
-      <td class="right"><strong>${pts.toFixed(1)}</strong>${bonus ? ' <span class="green">(+10)</span>' : ""}</td></tr>`;
-  }).join("");
 
   // 6. Prize Shop
   const bal = Number(data.balance || 0);
