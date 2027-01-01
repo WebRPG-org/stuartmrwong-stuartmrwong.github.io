@@ -78,6 +78,8 @@
     "2027-01-01": [
       "Brushed teeth (AM)",
       "Ate a fruit",
+      "Ate a whole grain",
+      "Ate a berry",
       "Studied Japanese"
     ]
   },
@@ -90,9 +92,9 @@
     "2026-12-29": 18.0,
     "2026-12-30": 18.0,
     "2026-12-31": 18.0,
-    "2027-01-01": 2.5
+    "2027-01-01": 3.5
   },
-  "balance": 88.5,
+  "balance": 89.5,
   "streak": 8,
   "prizes": {
     "Small toy": 100,
