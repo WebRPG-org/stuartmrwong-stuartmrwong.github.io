@@ -659,16 +659,16 @@
       281
     ],
     "2026-12-31": [
-      26.4,
-      169
+      43.6,
+      268
     ]
   },
   "anki_cards": {
-    "New": 8248,
-    "Learning": 289,
-    "Relearning": 27,
-    "Young": 1189,
-    "Mature": 1650,
+    "New": 8222,
+    "Learning": 285,
+    "Relearning": 19,
+    "Young": 1213,
+    "Mature": 1664,
     "Suspended": 21
   }
 }
